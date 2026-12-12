@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bruno: A Dissection Study</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --ink: #e6edf3;
+    --accent: #ff5c7a;
+    --fat: #ffd166;
+    --green: #3fb950;
+    --line: #30363d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  header {
+    padding: 70px 20px 50px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(ellipse at center, #1a1220 0%, var(--bg) 70%);
+  }
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-shadow: 0 0 30px rgba(255,92,122,.35);
+  }
+  .subtitle { color: #9db4c8; font-style: italic; margin-top: 10px; font-size: 1.1rem; }
+  .latin { color: var(--fat); font-size: .95rem; margin-top: 6px; letter-spacing: 1px; }
+  section { padding: 60px 0; border-bottom: 1px solid var(--line); }
+  h2 {
+    color: var(--accent);
+    font-size: 1.6rem;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+  }
+  p { margin-bottom: 14px; max-width: 70ch; }
+  .specimen-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 20px;
+  }
+  .specimen-card .emoji { font-size: 4rem; text-align: center; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+  dt { color: var(--fat); font-weight: bold; }
+  dd { color: #c9d1d9; }
+  .layers { display: flex; flex-direction: column; gap: 4px; margin: 20px 0; }
+  .layer {
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    transition: transform .2s;
+    cursor: default;
+  }
+  .layer:hover { transform: scale(1.03); }
+  .l1 { background: #f4e2b8; color: #5a4a20; }
+  .l2 { background: var(--fat); color: #5c4400; padding: 28px 18px; }
+  .l3 { background: #ff5c7a; color: #fff; }
+  .l4 { background: #3fb950; color: #05230f; }
+  .l5 { background: #58a6ff; color: #04263f; }
+  .l6 { background: #8b949e; color: #161b22; }
+  blockquote {
+    border-left: 3px solid var(--fat);
+    padding: 10px 20px;
+    margin: 20px 0;
+    background: var(--panel);
+    font-style: italic;
+    color: #d8dee4;
+  }
+  .organs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .organ {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .organ h3 { color: var(--green); margin-bottom: 6px; font-size: 1.05rem; }
+  .organ p { font-size: .92rem; margin: 0; color: #9db4c8; }
+  .warning {
+    border: 2px dashed var(--accent);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 20px;
+    color: #ffb3c2;
+    background: rgba(255,92,122,.06);
+  }
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6e7681;
+    font-size: .9rem;
+  }
+  .scissors { text-align: center; font-size: 2rem; letter-spacing: 8px; margin: 10px 0 30px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BRUNO</h1>
+  <div class="subtitle">A Dissection Study — performed with great care and slightly more scalpel than necessary</div>
+  <div class="latin">Homo sapiens obesus, commonly known as "The Bruno"</div>
+</header>
+
+<div class="wrap">
+
+<section id="specimen">
+  <h2>I. The Specimen</h2>
+  <div class="specimen-card">
+    <div class="emoji">🧍</div>
+    <dl>
+      <dt>Name</dt><dd>Bruno</dd>
+      <dt>Age</dt><dd>13 (chronologically). 14 (nutritionally).</dd>
+      <dt>Mass</dt><dd>"A lot." Measurements were complicated by his own arms.</dd>
+      <dt>Known abilities</dt><dd>Opening sealed snack bags without looking. Silent running (allegedly).</dd>
+      <dt>Last meal</dt><dd>A gas-station burrito the size of a small loaf of bread.</dd>
+    </dl>
+  </div>
+  <p>Bruno was discovered alive, which complicates dissection slightly. He was reassured that the incision would be "quick," then offered a chair.</p>
+</section>
+
+<section id="procedure">
+  <h2>II. The Procedure</h2>
+  <div class="scissors">✂ — — — ✂ — — — ✂</div>
+  <p>The scalpel never touched skin. It could not. The first incision met a layer of adipose tissue so dense the blade reportedly bounced. The dissection therefore proceeded by <em>patience</em>, and by Bruno eating his way through the difficult parts.</p>
+  <h3 style="color:var(--fat); margin-top:26px;">Fig. 1 — Cross-section of Bruno (not to scale)</h3>
+  <div class="layers">
+    <div class="layer l1">1. School hoodie (never removed, even under the lights)</div>
+    <div class="layer l2">2. ADIPOSE LAYER — 14 cm of pure, unbothered Bruno. This layer alone weighs more than the dissecting team.</div>
+    <div class="layer l3">3. Muscle (found. Barely. It was hiding.)</div>
+    <div class="layer l4">4. Organs — see Section III</div>
+    <div class="layer l5">5. A hidden emergency snack stash (confirmed: 7 granola bars)</div>
+    <div class="layer l6">6. Self-confidence, intact and unaffected by any of the above</div>
+  </div>
+  <blockquote>
+    "The subject asked, mid-procedure, whether the fat was 'on the record.' It was. He seemed relieved."
+    <br>— Lab notebook, page 1 (smudged, possibly with sauce)
+  </blockquote>
+</section>
+
+<section id="organs">
+  <h2>III. Organ Registry</h2>
+  <div class="organs">
+    <div class="organ"><h3>❤️ Heart</h3><p>Large. Loyal. Beat fast during the chip aisle. No pathological findings; it is simply overworked by enthusiasm.</p></div>
+    <div class="organ"><h3>🫁 Lungs</h3><p>Functional, though slightly alarmed by the proximity of the granola stash.</p></div>
+    <div class="organ"><h3>🫀 Stomach</h3><p>Expert. Elastic. The true star of the show. Currently digesting the evidence.</p></div>
+    <div class="organ"><h3>🧠 Brain</h3><p>Remarkably intact. Constantly occupied with navigation between the couch and the kitchen, a distance of 4.2 meters.</p></div>
+    <div class="organ"><h3>🦴 Skeleton</h3><p>Absent from records until the final layer was reached. Colleagues now refer to it as "the discovery."</p></div>
+  </div>
+</section>
+
+<section id="findings">
+  <h2>IV. Conclusion</h2>
+  <p>Dissection of Bruno is considered a partial success. All organs were accounted for. The adipose layer remains under continued study and has its own waiting list.</p>
+  <div class="warning">
+    ⚠ <strong>Note to future dissectors:</strong> Bruno may still be breathing. He may also be eating. Check the fridge before closing the tray.
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Department of Bruno Studies · est. whenever the burrito happened<br>
+  No Bruno was harmed in this study. One granola bar was compromised.
+</footer>
+
+</body>
+</html>
